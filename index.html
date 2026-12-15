@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日の無料ギフトレーダー｜2026.12.15 更新</title>
+<meta name="description" content="ログイン不要・購入不要の公式キャンペーンだけを締切順に。Amazonギフトカード、コンビニ・カフェの無料クーポン、ポイント企画を毎日チェック。">
+<meta name="color-scheme" content="light">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --paper-2:#fffdf8;
+    --ink:#17150f;
+    --ink-2:#4a453a;
+    --ink-3:#8a8272;
+    --line:#e3dacb;
+    --line-2:#d3c7b3;
+    --shu:#c2382c;      /* 朱 */
+    --shu-soft:#f6e3df;
+    --matcha:#2f6b4f;
+    --matcha-soft:#e4efe7;
+    --amber:#a4641a;
+    --amber-soft:#f8ecd8;
+    --violet:#5b4b8a;
+    --violet-soft:#eae5f4;
+    --radius:16px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,"Roboto Mono",monospace;
+    --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic","Yu Gothic UI",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --shadow:0 1px 0 rgba(23,21,15,.04),0 10px 24px -18px rgba(23,21,15,.35);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;letter-spacing:.01em;
+    background-image:radial-gradient(rgba(23,21,15,.055) 1px,transparent 1px);
+    background-size:22px 22px;background-position:-11px -11px;
+  }
+  a{color:inherit}
+  .wrap{width:min(1180px,100%);margin:0 auto;padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{border-bottom:1px solid var(--line);background:rgba(246,242,234,.86);backdrop-filter:blur(6px)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:52px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px;letter-spacing:.08em}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--shu);box-shadow:0 0 0 4px var(--shu-soft)}
+  .topbar .meta{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.06em}
+  .topbar .meta b{color:var(--ink-2);font-weight:600}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:38px 0 26px;position:relative;overflow:hidden}
+  .hero .wrap{position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+  .eyebrow .sep{width:18px;height:1px;background:var(--line-2)}
+  h1{
+    font-size:clamp(30px,5.2vw,52px);line-height:1.14;margin:12px 0 0;font-weight:800;
+    letter-spacing:-.015em;text-wrap:balance;
+  }
+  h1 .accent{color:var(--shu)}
+  .lead{max-width:60ch;margin:14px 0 0;color:var(--ink-2);font-size:14.5px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+  .stat{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:12px;
+    padding:9px 14px;display:flex;align-items:baseline;gap:8px;box-shadow:var(--shadow)
+  }
+  .stat .n{font-family:var(--mono);font-size:19px;font-weight:700;line-height:1}
+  .stat .l{font-size:11.5px;color:var(--ink-3)}
+  .radar{
+    position:absolute;right:-40px;top:-30px;width:260px;height:260px;border-radius:50%;
+    border:1px solid var(--line-2);opacity:.55;pointer-events:none;
+    background:
+      radial-gradient(circle at center,transparent 0 33%,var(--line) 33.4% 33.7%,transparent 34% 66%,var(--line) 66.4% 66.7%,transparent 67%),
+      conic-gradient(from 0deg,rgba(194,56,44,.16),transparent 26%,transparent 100%);
+    mask-image:radial-gradient(circle at center,#000 60%,transparent 72%);
+    animation:sweep 9s linear infinite;
+  }
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.radar{animation:none}}
+  @media (max-width:720px){.radar{width:180px;height:180px;right:-70px;top:-54px;opacity:.4}}
+
+  /* ---------- filters ---------- */
+  .filters{position:sticky;top:0;z-index:20;background:rgba(246,242,234,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .filters .wrap{display:flex;align-items:center;gap:8px;padding:11px 20px;overflow-x:auto;scrollbar-width:none}
+  .filters .wrap::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;appearance:none;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);
+    font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;transition:background .15s,border-color .15s,color .15s,transform .15s;
+  }
+  .chip:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+  .chip .c{font-family:var(--mono);font-size:11px;color:var(--ink-3);font-weight:600}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip[aria-pressed="true"] .c{color:rgba(255,255,255,.65)}
+  .chip:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+  .filters .hint{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-3);white-space:nowrap;padding-left:8px}
+  @media (max-width:640px){
+    .filters .hint{display:none}
+    .topbar .wrap{height:48px;gap:8px}
+    .brand{font-size:12px;white-space:nowrap}
+    .topbar .meta{font-size:10px;text-align:right;white-space:nowrap}
+    .hide-sm{display:none !important}
+    .eyebrow{font-size:10px;letter-spacing:.1em;flex-wrap:wrap}
+    h1{font-size:clamp(28px,8.6vw,36px)}
+    .lead{font-size:13.5px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .stat{padding:8px 10px;gap:6px}
+    .stat .n{font-size:17px}
+    .stat .l{font-size:10.5px;line-height:1.4}
+    .sortline{font-size:11px}
+    .sortline > span:last-child{display:none}
+    .card-top .sponsor{max-width:46%}
+  }
+
+  /* ---------- list ---------- */
+  main{padding:26px 0 8px}
+  .sortline{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;font-size:12px;color:var(--ink-3)}
+  .sortline .k{font-family:var(--mono);letter-spacing:.06em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+  @media (max-width:760px){.grid{grid-template-columns:1fr;gap:12px}}
+
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:0;background:var(--paper-2);
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:16px 16px 14px 18px;overflow:hidden;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line-2)}
+  .card[data-cat="amazon"]::before{background:var(--shu)}
+  .card[data-cat="konbini"]::before{background:var(--matcha)}
+  .card[data-cat="point"]::before{background:var(--violet)}
+  .card:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(23,21,15,.04),0 18px 34px -22px rgba(23,21,15,.5);border-color:var(--line-2)}
+  .card[hidden]{display:none}
+
+  .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .dday{
+    font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;
+    padding:3px 8px;border-radius:6px;border:1px solid var(--line-2);color:var(--ink-2);background:#fff
+  }
+  .dday.urgent{background:var(--shu);border-color:var(--shu);color:#fff}
+  .dday.soon{background:var(--amber-soft);border-color:#e6cfa6;color:var(--amber)}
+  .dday.later{background:#f2eee4;color:var(--ink-2)}
+  .deadline{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  .sponsor{margin-left:auto;font-size:11px;color:var(--ink-3);max-width:55%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .cat{display:inline-flex;align-items:center;gap:5px;margin:12px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .cat i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+  .card[data-cat="amazon"] .cat{color:var(--shu)}
+  .card[data-cat="konbini"] .cat{color:var(--matcha)}
+  .card[data-cat="point"] .cat{color:var(--violet)}
+
+  .card h2{font-size:16.5px;line-height:1.42;margin:5px 0 0;font-weight:700;letter-spacing:-.005em;text-wrap:pretty}
+  .prize{margin:10px 0 0;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .prize .w{font-weight:600;color:var(--ink-2)}
+  .note{margin:7px 0 0;font-size:12.5px;color:var(--ink-2)}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 0;padding:0;list-style:none}
+  .tags li{font-size:11px;line-height:1.5;padding:2px 8px;border-radius:5px;background:#f1ece1;color:var(--ink-2);border:1px solid #e8e0d1}
+  .tags li.good{background:var(--matcha-soft);border-color:#cfe2d6;color:var(--matcha);font-weight:700}
+  .tags li.x{background:#f3eefc;border-color:#e0d8f0;color:var(--violet);font-weight:600}
+
+  .card .go{
+    margin:14px 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    text-decoration:none;border-top:1px dashed var(--line-2);padding-top:12px;font-weight:700;font-size:13.5px;color:var(--ink)
+  }
+  .card .go span.arrow{font-family:var(--mono);transition:transform .16s ease}
+  .card .go:hover span.arrow{transform:translateX(4px)}
+  .card .go:hover{color:var(--shu)}
+  .card .go:focus-visible{outline:2px solid var(--shu);outline-offset:3px;border-radius:4px}
+  .card .go small{font-weight:500;font-size:11px;color:var(--ink-3);font-family:var(--mono)}
+
+  .empty{display:none;padding:40px 0;text-align:center;color:var(--ink-3);font-size:14px}
+  .empty.show{display:block}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:38px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(255,253,248,.6),rgba(246,242,234,1))}
+  .foot{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;padding:30px 0 10px}
+  @media (max-width:820px){.foot{grid-template-columns:1fr;padding-top:24px}}
+  .yt{
+    display:flex;gap:16px;align-items:flex-start;background:var(--ink);color:#f6f2ea;border-radius:var(--radius);
+    padding:18px 18px;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 16px 30px -24px rgba(0,0,0,.8)
+  }
+  .yt::after{content:"";position:absolute;inset:auto -30px -60px auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(194,56,44,.55),transparent 70%)}
+  .yt:hover .yt-title{text-decoration:underline}
+  .yt .play{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--shu);display:grid;place-items:center}
+  .yt .yt-k,.yt .yt-title,.yt .yt-sub,.yt .yt-handle{display:block}
+  .yt .play svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+  .yt .yt-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(246,242,234,.65)}
+  .yt .yt-title{font-size:17px;font-weight:800;margin:3px 0 2px;color:#fff}
+  .yt .yt-sub{font-size:12.5px;color:rgba(246,242,234,.78);margin:0}
+  .yt .yt-handle{font-family:var(--mono);font-size:11px;color:rgba(246,242,234,.55);margin-top:8px;display:block}
+  .disclaimer{font-size:11.5px;color:var(--ink-3);line-height:1.85}
+  .disclaimer strong{color:var(--ink-2)}
+  .disclaimer ul{margin:8px 0 0;padding-left:16px}
+  .disclaimer li{margin:2px 0}
+  .legal{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:20px;padding:14px 0 26px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot" aria-hidden="true"></span>無料ギフトレーダー</div>
+    <div class="meta">UPDATE <b>2026.12.15</b><span class="hide-sm"> · ALL LINKS CHECKED</span></div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="radar" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">2026.12.15 更新<span class="sep hide-sm"></span><span class="hide-sm">OFFICIAL GIVEAWAYS ONLY</span><span class="sep"></span>公式のみ</div>
+    <h1>今日の<span class="accent">無料</span>ギフトレーダー</h1>
+    <p class="lead">企業・ブランド・自治体の公式キャンペーンだけを、締切の近い順に。怪しいポイントサイト、アプリ導入の強要、有料登録やカード発行が条件の案件は載せていません。</p>
+    <ul class="stats">
+      <li class="stat"><span class="n" id="stat-all">13</span><span class="l">公式キャンペーン</span></li>
+      <li class="stat"><span class="n" id="stat-soon">5</span><span class="l">7日以内に締切</span></li>
+      <li class="stat"><span class="n">1</span><span class="l">全員もらえる</span></li>
+      <li class="stat"><span class="n">0</span><span class="l">ガチャ・商材は除外</span></li>
+    </ul>
+  </div>
+</header>
+
+<nav class="filters" aria-label="キャンペーンの絞り込み">
+  <div class="wrap" role="group" aria-label="フィルター">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">すべて <span class="c" data-count="all">13</span></button>
+    <button class="chip" type="button" data-filter="soon" aria-pressed="false">締切間近 <span class="c" data-count="soon">5</span></button>
+    <button class="chip" type="button" data-filter="amazon" aria-pressed="false">Amazonギフト <span class="c" data-count="amazon">7</span></button>
+    <button class="chip" type="button" data-filter="konbini" aria-pressed="false">コンビニ・カフェ <span class="c" data-count="konbini">4</span></button>
+    <button class="chip" type="button" data-filter="point" aria-pressed="false">ポイント・その他 <span class="c" data-count="point">2</span></button>
+    <span class="hint" id="hint">締切が近い順</span>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="sortline">
+      <span class="k" id="result-line">全 13 件 · 締切が近い順</span>
+      <span>当選者数・条件は各公式ページで最終確認を</span>
+    </div>
+
+    <ul class="grid" id="grid">
+
+      <li class="card" data-cat="amazon" data-deadline="2026-12-16T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday urgent"></span>
+          <span class="deadline">締切 12/16(水) 23:59</span>
+          <span class="sponsor">カーネクスト</span>
+        </div>
+        <p class="cat"><i></i>Amazonギフト</p>
+        <h2>カーネクスト 冬の大感謝祭</h2>
+        <p class="prize">Amazonギフトカード 10,000円分 <span class="w">／ 5名</span></p>
+        <p class="note">毎日投稿の対象ポストをリポスト。指定ワードを添えた引用リポストで当選確率アップ。</p>
+        <ul class="tags">
+          <li class="x">Xフォロー&amp;RP</li>
+          <li>会員登録不要</li>
+          <li>購入不要</li>
+        </ul>
+        <a class="go" href="https://x.com/CARNEXT_JP/status/2129882861910249498" target="_blank" rel="noopener noreferrer">応募ページへ <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="amazon" data-deadline="2026-12-21T03:59:00+09:00">
+        <div class="card-top">
+          <span class="dday soon"></span>
+          <span class="deadline">締切 12/20(日) 27:59</span>
+          <span class="sponsor">TBSラジオ</span>
+        </div>
+        <p class="cat"><i></i>Amazonギフト</p>
+        <h2>TBSラジオ スペシャルウィークキャンペーン</h2>
+        <p class="prize">Amazonギフトカード 5,000円分 <span class="w">／ 50名</span></p>
+        <p class="note">radikoで放送をリアルタイムに聴き、放送中に各番組へメッセージを送ると応募完了。</p>
+        <ul class="tags">
+          <li>ラジオ聴取</li>
+          <li>メール応募</li>
+          <li class="good">購入不要</li>
+        </ul>
+        <a class="go" href="https://www.tbsradio.jp/cp_spw/" target="_blank" rel="noopener noreferrer">応募ページへ <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="konbini" data-deadline="2026-12-21T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday soon"></span>
+          <span class="deadline">発券 12/21(月)まで</span>
+          <span class="sponsor">ローソン</span>
+        </div>
+        <p class="cat"><i></i>コンビニ・カフェ</p>
+        <h2>アイス1個もらえるキャンペーン</h2>
+        <p class="prize">対象アイス1個の無料引換券 <span class="w">／ 購入数ぶん</span></p>
+        <p class="note">明治「エッセル スーパーカップ 超バニラ」など194円の対象商品を買うと、レシートに無料券。引換は12/22〜28。</p>
+        <ul class="tags">
+          <li>対象商品購入</li>
+          <li>レシート無料券</li>
+          <li>ナチュラルローソン除く</li>
+        </ul>
+        <a class="go" href="https://www.lawson.co.jp/recommend/sale/detail/1535453_3677.html" target="_blank" rel="noopener noreferrer">キャンペーン詳細へ <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="konbini" data-deadline="2026-12-21T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday soon"></span>
+          <span class="deadline">発券 12/21(月)まで</span>
+          <span class="sponsor">セブン-イレブン</span>
+        </div>
+        <p class="cat"><i></i>コンビニ・カフェ</p>
+        <h2>プライチ（1個買うと1個もらえる）</h2>
+        <p class="prize">対象商品1個の無料クーポン <span class="w">／ 購入数ぶん</span></p>
+        <p class="note">今週は「キリン イミューズ ヨーグルトテイスト 500ml」と「コカ・コーラ ゼロ 500ml」（プラス470mlと交換）。引換は1/4まで。</p>
+        <ul class="tags">
+          <li>対象商品購入</li>
+          <li>レシート発券</li>
+          <li>無人レジ不可</li>
+        </ul>
+        <a class="go" href="https://www.sej.co.jp/cmp/plaichi" target="_blank" rel="noopener noreferrer">対象商品を見る <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="konbini" data-deadline="2026-12-21T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday soon"></span>
+          <span class="deadline">購入 12/21(月)まで</span>
+          <span class="sponsor">ファミリーマート</span>
+        </div>
+        <p class="cat"><i></i>コンビニ・カフェ</p>
+        <h2>1個買うと、1個もらえる</h2>
+        <p class="prize">対象商品1個の無料引換券 <span class="w">／ 購入数ぶん</span></p>
+        <p class="note">伊藤園 健康ミネラルむぎ茶670ml、アサヒ ぐんぐんグルトα、グリコ Bigプッチンプリンなど。引換は12/22 7:00〜28。</p>
+        <ul class="tags">
+          <li>対象商品購入</li>
+          <li>レシート印字</li>
+          <li>店内対象商品のみ</li>
+        </ul>
+        <a class="go" href="https://www.family.co.jp/campaign/spot/2023_1buy1-receipt_cp.html" target="_blank" rel="noopener noreferrer">対象商品を見る <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="amazon" data-deadline="2026-12-24T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday soon"></span>
+          <span class="deadline">締切 12/24(木) 23:59</span>
+          <span class="sponsor">ニフティ温泉</span>
+        </div>
+        <p class="cat"><i></i>Amazonギフト</p>
+        <h2>OFRO（おふろ）診断 シェアキャンペーン</h2>
+        <p class="prize">Amazonギフトカード 最大30,000円分 <span class="w">／ 100名</span></p>
+        <p class="note">1等3万円×1名、2等2,000円×5名、3等500円×94名。診断結果をXでシェアして応募。</p>
+        <ul class="tags">
+          <li class="x">Xフォロー&amp;シェア</li>
+          <li>診断1分</li>
+          <li class="good">購入不要</li>
+        </ul>
+        <a class="go" href="https://onsen.nifty.com/16ofro/campaign/" target="_blank" rel="noopener noreferrer">応募ページへ <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="amazon" data-deadline="2026-12-25T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday later"></span>
+          <span class="deadline">締切 12/25(金) 23:59</span>
+          <span class="sponsor">クリーク・アンド・リバー社</span>
+        </div>
+        <p class="cat"><i></i>Amazonギフト</p>
+        <h2>CREATIVE VILLAGE クリスマスプレゼント’26</h2>
+        <p class="prize">Amazonギフトカード 3,000円分 <span class="w">／ 3名＋Uber Eats 3,000円分3名</span></p>
+        <p class="note">応募フォームのアンケート（約3分）に答えるだけ。1人1回・購入不要。</p>
+        <ul class="tags">
+          <li>アンケート3分</li>
+          <li class="good">購入不要</li>
+          <li>1人1回</li>
+        </ul>
+        <a class="go" href="https://www.creativevillage.ne.jp/category/news/notices/180682/" target="_blank" rel="noopener noreferrer">応募ページへ <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="konbini" data-deadline="2026-12-25T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday later"></span>
+          <span class="deadline">締切 12/25(金) 23:59</span>
+          <span class="sponsor">ドトールコーヒー</span>
+        </div>
+        <p class="cat"><i></i>コンビニ・カフェ</p>
+        <h2>ドトール×シナモロール クリスマスキャンペーン</h2>
+        <p class="prize">オリジナルグッズ <span class="w">／ タンブラー100名・靴下250名</span></p>
+        <p class="note">対象ドリンク・フードを買ってレシートを撮影、LINEマイページからビンゴ応募。ビンゴ達成者全員に壁紙。</p>
+        <ul class="tags">
+          <li>対象商品購入</li>
+          <li>レシート撮影</li>
+          <li>LINE応募</li>
+        </ul>
+        <a class="go" href="https://www.doutor.co.jp/dcs/menu/fair/christmas2026/index.html" target="_blank" rel="noopener noreferrer">キャンペーン詳細へ <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="point" data-deadline="2026-12-28T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday later"></span>
+          <span class="deadline">締切 12/28(月) 23:59</span>
+          <span class="sponsor">ファミマTV（ゲート・ワン）</span>
+        </div>
+        <p class="cat"><i></i>ポイント・その他</p>
+        <h2>芸人ギャグスロットキャンペーン</h2>
+        <p class="prize">ファミマポイント 100円相当 <span class="w">／ 毎週先着4,500名＋45,000円相当20名</span></p>
+        <p class="note">店内サイネージの3画面でギャグが揃ったら、二次元コードを読んでポイント受け取り。購入は不要。</p>
+        <ul class="tags">
+          <li class="x">ファミペイ必要</li>
+          <li>店頭サイネージ</li>
+          <li class="good">購入不要</li>
+        </ul>
+        <a class="go" href="https://famimatv.gate-one.co.jp/news/26949/" target="_blank" rel="noopener noreferrer">キャンペーン詳細へ <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="point" data-deadline="2026-12-31T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday later"></span>
+          <span class="deadline">締切 12/31(木) 23:59</span>
+          <span class="sponsor">PayPay × Google</span>
+        </div>
+        <p class="cat"><i></i>ポイント・その他</p>
+        <h2>Googleアカウント はじめて連携で100ポイント</h2>
+        <p class="prize">PayPayポイント 100円分 <span class="w">／ 抽選なし・全員</span></p>
+        <p class="note">案内を受け取った人が対象。Google Play からの連携は対象外。ポイントは2027年4月末までに付与。</p>
+        <ul class="tags">
+          <li class="good">全員もらえる</li>
+          <li>初回連携のみ</li>
+          <li>PayPayアプリ</li>
+        </ul>
+        <a class="go" href="https://paypay.ne.jp/event/googlepay-20261101/" target="_blank" rel="noopener noreferrer">応募ページへ <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="amazon" data-deadline="2027-01-04T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday later"></span>
+          <span class="deadline">締切 2027/1/4(月) 23:59</span>
+          <span class="sponsor">家電Watch・GetNavi</span>
+        </div>
+        <p class="cat"><i></i>Amazonギフト</p>
+        <h2>家電大賞 2026-2027 読者投票</h2>
+        <p class="prize">WチャンスでAmazonギフト券 1,000円分 <span class="w">／ 100名（本賞は家電27名）</span></p>
+        <p class="note">155製品から1点を選んで理由を書くだけ。会員登録不要・何回でも投票可。はずれても自動で再抽選。</p>
+        <ul class="tags">
+          <li>投票フォーム</li>
+          <li>会員登録不要</li>
+          <li class="good">購入不要</li>
+        </ul>
+        <a class="go" href="https://kaden.watch.impress.co.jp/docs/column_special/2155162.html" target="_blank" rel="noopener noreferrer">投票ページへ <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="amazon" data-deadline="2027-01-11T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday later"></span>
+          <span class="deadline">締切 2027/1/11(月) 23:59</span>
+          <span class="sponsor">note</span>
+        </div>
+        <p class="cat"><i></i>Amazonギフト</p>
+        <h2>質問箱キャンペーン（今年をふりかえる3つの質問）</h2>
+        <p class="prize">Amazonギフトカード 500円分 <span class="w">／ 最大1,000名</span></p>
+        <p class="note">note公式から質問箱に届く3つの質問のどれか1つに答えるだけ。回答は公開されます。</p>
+        <ul class="tags">
+          <li>note会員登録（無料）</li>
+          <li>質問箱の開設</li>
+          <li>1問の回答でOK</li>
+        </ul>
+        <a class="go" href="https://note.com/info/n/n53eed7fd3c85" target="_blank" rel="noopener noreferrer">応募ページへ <span class="arrow">→</span></a>
+      </li>
+
+      <li class="card" data-cat="amazon" data-deadline="2027-01-14T23:59:00+09:00">
+        <div class="card-top">
+          <span class="dday later"></span>
+          <span class="deadline">締切 2027/1/14(木) 23:59</span>
+          <span class="sponsor">こどもりびんぐ（東京都）</span>
+        </div>
+        <p class="cat"><i></i>Amazonギフト</p>
+        <h2>東京都「スマホのルール作り」アンケート</h2>
+        <p class="prize">Amazonギフトカード 2,000円分 <span class="w">／ 5名</span></p>
+        <p class="note">記事を読んで全5問に回答。小学館IDを持っていればログインで入力が簡単になります。</p>
+        <ul class="tags">
+          <li>アンケート5問</li>
+          <li>小学館IDログイン可</li>
+          <li class="good">購入不要</li>
+        </ul>
+        <a class="go" href="https://form.id.shogakukan.co.jp/forms/tokyo_smartphone_2701" target="_blank" rel="noopener noreferrer">応募フォームへ <span class="arrow">→</span></a>
+      </li>
+
+    </ul>
+
+    <p class="empty" id="empty">この条件のキャンペーンは今はありません。別のフィルターを選んでください。</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="yt" href="https://www.youtube.com/@sekai.henna.joshiki" target="_blank" rel="noopener noreferrer">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span>
+          <span class="yt-k">YOUTUBE CHANNEL</span>
+          <span class="yt-title">世界のヘンな常識</span>
+          <span class="yt-sub">世界の「え、そうなの？」を毎日ショート動画で。待ち時間の1分にどうぞ。</span>
+          <span class="yt-handle">@sekai.henna.joshiki</span>
+        </span>
+      </a>
+      <div class="disclaimer">
+        <strong>掲載方針とご注意</strong>
+        <ul>
+          <li>2026年12月15日時点で、各主催者の公式ページを確認して掲載しています（全リンク応答200を確認）。</li>
+          <li>賞品・当選人数・締切・条件は変更・終了されることがあります。応募前に必ず公式ページの最新情報をご確認ください。</li>
+          <li>当サイトは各キャンペーンの主催者ではなく、当選に関するお問い合わせはお受けできません。</li>
+          <li>個人情報やカード情報の入力を求める非公式な「当選通知」にはご注意ください。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 今日の無料ギフトレーダー</span>
+      <span>NO LOGIN · NO PURCHASE · OFFICIAL ONLY</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#grid .card"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var grid = document.getElementById("grid");
+  var empty = document.getElementById("empty");
+  var resultLine = document.getElementById("result-line");
+  var hint = document.getElementById("hint");
+
+  var NOW = new Date();
+  var DAY = 86400000;
+
+  function jstDateKey(d) {
+    // shift to JST then take the calendar day
+    var j = new Date(d.getTime() + 9 * 3600000);
+    return Date.UTC(j.getUTCFullYear(), j.getUTCMonth(), j.getUTCDate());
+  }
+
+  // deadline labels + urgency + sort
+  cards.forEach(function (card) {
+    var dl = new Date(card.getAttribute("data-deadline"));
+    var diff = Math.round((jstDateKey(dl) - jstDateKey(NOW)) / DAY);
+    var badge = card.querySelector(".dday");
+    var text = diff <= 0 ? "D-DAY" : "D-" + diff;
+    badge.textContent = text;
+    badge.classList.add(diff <= 1 ? "urgent" : (diff <= 7 ? "soon" : "later"));
+    card.setAttribute("data-days", String(diff));
+    card.setAttribute("data-soon", diff <= 7 ? "1" : "0");
+  });
+
+  cards.sort(function (a, b) {
+    return new Date(a.getAttribute("data-deadline")) - new Date(b.getAttribute("data-deadline"));
+  }).forEach(function (c) { grid.appendChild(c); });
+
+  var total = cards.length;
+  var soon = cards.filter(function (c) { return c.getAttribute("data-soon") === "1"; }).length;
+  var counts = {
+    all: total,
+    soon: soon,
+    amazon: cards.filter(function (c) { return c.getAttribute("data-cat") === "amazon"; }).length,
+    konbini: cards.filter(function (c) { return c.getAttribute("data-cat") === "konbini"; }).length,
+    point: cards.filter(function (c) { return c.getAttribute("data-cat") === "point"; }).length
+  };
+
+  ["all", "soon", "amazon", "konbini", "point"].forEach(function (k) {
+    var target = document.querySelector('[data-count="' + k + '"]');
+    if (target) target.textContent = counts[k];
+  });
+  var sa = document.getElementById("stat-all");
+  var ss = document.getElementById("stat-soon");
+  if (sa) sa.textContent = counts.all;
+  if (ss) ss.textContent = counts.soon;
+
+  function apply(filter) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = filter === "all" ||
+        (filter === "soon" && card.getAttribute("data-soon") === "1") ||
+        (filter !== "soon" && card.getAttribute("data-cat") === filter);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.classList.toggle("show", shown === 0);
+    resultLine.textContent = (filter === "all" ? "全 " : "") + shown + " 件 · 締切が近い順";
+    hint.textContent = filter === "all" ? "締切が近い順" : (filter === "soon" ? "7日以内" : "絞り込み中");
+    chips.forEach(function (chip) {
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-filter") === filter ? "true" : "false");
+    });
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () { apply(chip.getAttribute("data-filter")); });
+  });
+
+  apply("all");
+})();
+</script>
+</body>
+</html>
