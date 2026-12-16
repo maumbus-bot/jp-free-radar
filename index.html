@@ -6,6 +6,14 @@
 <title>今日の無料ギフトレーダー｜2026.12.16 更新</title>
 <meta name="description" content="ログイン不要・購入不要の公式キャンペーンだけを締切順に。Amazonギフトカード、コンビニ・カフェの無料クーポン、ポイント企画を毎日チェック。">
 <meta name="color-scheme" content="light">
+<!-- Google Analytics 4 (jp-free-radar / 無料ギフトレーダー): page views + campaign_click events -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VPLM27D962"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VPLM27D962');
+</script>
 <style>
   :root{
     --paper:#f6f2ea;
@@ -532,6 +540,7 @@
           <li>賞品・当選人数・締切・条件は変更・終了されることがあります。応募前に必ず公式ページの最新情報をご確認ください。</li>
           <li>当サイトは各キャンペーンの主催者ではなく、当選に関するお問い合わせはお受けできません。</li>
           <li>個人情報やカード情報の入力を求める非公式な「当選通知」にはご注意ください。</li>
+          <li>当サイトでは、訪問数とキャンペーンクリック数の把握に Google アナリティクス（Cookie を利用）を使用しています。</li>
         </ul>
       </div>
     </div>
@@ -615,6 +624,30 @@
 
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () { apply(chip.getAttribute("data-filter")); });
+  });
+
+  // GA4 outbound click tracking: one campaign_click event per campaign card link
+  function trackCampaignClick(link) {
+    if (typeof window.gtag !== "function") return;
+    var card = link.closest(".card");
+    var titleEl = card ? card.querySelector("h2") : null;
+    var sponsorEl = card ? card.querySelector(".sponsor") : null;
+    var href = link.getAttribute("href") || "";
+    var domain = "";
+    try { domain = new URL(href, location.href).hostname; } catch (e) {}
+    window.gtag("event", "campaign_click", {
+      campaign_title: titleEl ? titleEl.textContent.trim() : "",
+      sponsor: sponsorEl ? sponsorEl.textContent.trim() : "",
+      campaign_category: card ? (card.getAttribute("data-cat") || "") : "",
+      link_url: href,
+      link_domain: domain
+    });
+  }
+
+  cards.forEach(function (card) {
+    var go = card.querySelector(".go");
+    if (!go) return;
+    go.addEventListener("click", function () { trackCampaignClick(go); });
   });
 
   apply("all");
